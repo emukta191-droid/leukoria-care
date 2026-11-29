@@ -22,7 +22,7 @@ export default function MobileOrderBar() {
 
     const target = document.getElementById("order");
     const io = target
-      ? new IntersectionObserver(([en]) => setOrderVisible(en.isIntersecting), { threshold: 0.08 })
+      ? new IntersectionObserver(([en]) => setOrderVisible(en.isIntersecting), { threshold: 0.01 })
       : null;
     if (target) io.observe(target);
     return () => {

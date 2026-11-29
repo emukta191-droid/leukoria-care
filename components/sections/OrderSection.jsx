@@ -191,16 +191,28 @@ export default function OrderSection() {
                 </div>
               </div>
 
-              <div className="mt-6">
+              <div className="mt-6 mb-4">
                 <span className="text-sm font-semibold text-leaf-900">ডেলিভারি এলাকা</span>
                 <div className="relative mt-2 grid grid-cols-2 gap-1 rounded-2xl bg-cream p-1 ring-1 ring-leaf-100">
                   {DELIVERY.map((d) => {
                     const active = zone === d.id;
                     const feeText = pkg.freeDelivery ? "ফ্রি" : taka(d.charge);
                     return (
-                      <button type="button" key={d.id} onClick={() => setZone(d.id)} aria-pressed={active} className="relative rounded-xl px-3 py-3 text-sm font-semibold">
-                        {active && <motion.span layoutId="zone" className="absolute inset-0 rounded-xl bg-white shadow ring-1 ring-leaf-100" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
-                        <span className={`relative ${active ? "text-leaf-900" : "text-muted"}`}>
+                      <button
+                        type="button"
+                        key={d.id}
+                        onClick={() => setZone(d.id)}
+                        aria-pressed={active}
+                        className="relative z-10 cursor-pointer touch-manipulation select-none rounded-xl px-3 py-3.5 text-sm font-semibold active:scale-[0.98]"
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="zone"
+                            className="pointer-events-none absolute inset-0 rounded-xl bg-white shadow ring-1 ring-leaf-100"
+                            transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                          />
+                        )}
+                        <span className={`pointer-events-none relative ${active ? "text-leaf-900" : "text-muted"}`}>
                           {d.label} <span className={active ? "text-berry-600" : ""}>• {feeText}</span>
                         </span>
                       </button>

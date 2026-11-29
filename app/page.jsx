@@ -25,7 +25,6 @@ export default function Home() {
         <Products />
         <Dosage />
         <Faq />
-        <TrustBox />
         <OrderSection />
       </main>
       <Footer />
